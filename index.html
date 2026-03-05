@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyTrak™ Brand Guide — Wireframe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Handel Gothic — closest freely available match is Orbitron (geometric, all-caps, same DNA) */
+    .handel { font-family: 'Orbitron', sans-serif !important; letter-spacing: 0.12em; }
+  </style>
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --ink: #1a1a1a;
+      --mid: #888;
+      --light: #ccc;
+      --border: #1a1a1a;
+      --fill: #e8e5df;
+      --accent: #1a1a1a;
+      --red: #d00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      background: var(--bg);
+      color: var(--ink);
+      cursor: crosshair;
+    }
+
+    /* graph paper bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── UTILITY ── */
+    .wf-box {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      position: relative;
+    }
+    .wf-fill { background: var(--fill); }
+    .wf-dark { background: var(--ink); }
+
+    /* X placeholder */
+    .wf-x {
+      position: relative;
+      overflow: hidden;
+    }
+    .wf-x::before, .wf-x::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 1.5px solid var(--border);
+    }
+    .wf-x::before {
+      background: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--light) calc(50% - 0.75px), var(--light) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+    }
+    .wf-x::after {
+      background: linear-gradient(to top right, transparent calc(50% - 0.75px), var(--light) calc(50% - 0.75px), var(--light) calc(50% + 0.75px), transparent calc(50% + 0.75px));
+    }
+
+    /* annotation lines */
+    .annotation {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--red);
+      letter-spacing: .5px;
+      position: absolute;
+    }
+    .ann-line {
+      position: absolute;
+      background: var(--red);
+    }
+    .ann-line.h { height: 1px; }
+    .ann-line.v { width: 1px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 56px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 4px;
+      border: 1.5px solid var(--border);
+      padding: 4px 12px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      transition: background .15s;
+    }
+    .nav-links a:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .nav-badge {
+      font-size: 9px;
+      letter-spacing: 2px;
+      border: 1px dashed var(--mid);
+      padding: 4px 10px;
+      color: var(--mid);
+    }
+
+    /* ── WRAPPER ── */
+    .page { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      border-bottom: 2px solid var(--border);
+      padding: 80px 40px 64px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+    }
+    .hero-left {}
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border-left: 3px solid var(--ink);
+      padding-left: 10px;
+      color: var(--mid);
+      margin-bottom: 20px;
+    }
+    .hero-wordmark {
+      font-size: clamp(48px, 9vw, 112px);
+      font-weight: 700;
+      letter-spacing: 8px;
+      line-height: 1;
+      border: 2px solid var(--border);
+      padding: 16px 24px;
+      display: inline-block;
+      background: var(--fill);
+    }
+    .hero-wordmark sup {
+      font-size: .25em;
+      vertical-align: super;
+    }
+    .hero-tagline {
+      margin-top: 24px;
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--mid);
+    }
+    .hero-tagline strong { color: var(--ink); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 200px;
+    }
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 1px;
+      border-bottom: 1px dashed var(--light);
+      padding-bottom: 8px;
+      color: var(--mid);
+    }
+    .hero-meta-row span:last-child { color: var(--ink); font-weight: 700; }
+
+    /* ruler marks */
+    .ruler-h {
+      position: absolute;
+      bottom: 16px; left: 40px;
+      display: flex;
+      gap: 0;
+    }
+    .ruler-tick {
+      width: 24px;
+      height: 8px;
+      border-right: 1px solid var(--mid);
+      border-bottom: 1px solid var(--mid);
+    }
+    .ruler-tick:nth-child(5n) { border-right-color: var(--ink); height: 12px; }
+
+    /* ── SECTIONS ── */
+    .section-wrap {
+      border-bottom: 2px solid var(--border);
+      padding: 64px 40px;
+      position: relative;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .section-num {
+      font-size: 11px;
+      letter-spacing: 2px;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      color: var(--mid);
+    }
+    .section-title {
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .section-note {
+      margin-left: auto;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--mid);
+      border: 1px dashed var(--mid);
+      padding: 3px 8px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .about-col {
+      border: 1.5px solid var(--border);
+      margin-right: -1.5px;
+      padding: 28px 24px;
+    }
+    .about-col:last-child { margin-right: 0; }
+    .col-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wf-list { list-style: none; }
+    .wf-list li {
+      font-size: 11px;
+      letter-spacing: .5px;
+      color: var(--mid);
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wf-list li::before {
+      content: '—';
+      color: var(--light);
+      font-size: 10px;
+    }
+    .wf-list li:last-child { border-bottom: none; }
+
+    /* ── LOGO ── */
+    .logo-display {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1.5px solid var(--border);
+    }
+    .logo-panel {
+      padding: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .logo-panel + .logo-panel { border-left: 1.5px solid var(--border); }
+    .logo-panel.inverted { background: var(--ink); }
+    .logo-specimen {
+      font-size: clamp(24px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: 6px;
+      border: 2px solid;
+      padding: 12px 20px;
+    }
+    .logo-panel:not(.inverted) .logo-specimen { border-color: var(--border); color: var(--ink); }
+    .logo-panel.inverted .logo-specimen { border-color: rgba(255,255,255,0.3); color: var(--bg); }
+    .logo-panel-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .logo-panel:not(.inverted) .logo-panel-label { color: var(--mid); }
+    .logo-panel.inverted .logo-panel-label { color: rgba(255,255,255,0.4); }
+
+    /* clearspace diagram */
+    .clearspace-demo {
+      margin-top: 32px;
+      border: 1.5px solid var(--border);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      position: relative;
+      background: var(--fill);
+    }
+    .cs-inner {
+      border: 1px dashed var(--red);
+      padding: 24px 32px;
+      position: relative;
+    }
+    .cs-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: var(--ink);
+    }
+    .cs-x {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: var(--red);
+      position: absolute;
+    }
+    .cs-x.top    { top: -16px; left: 50%; transform: translateX(-50%); }
+    .cs-x.bottom { bottom: -16px; left: 50%; transform: translateX(-50%); }
+    .cs-x.left   { left: -18px; top: 50%; transform: translateY(-50%); }
+    .cs-x.right  { right: -18px; top: 50%; transform: translateY(-50%); }
+    .cs-note {
+      margin-top: 20px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--mid);
+      text-align: center;
+    }
+
+    .logo-rules {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border: 1.5px solid var(--border);
+    }
+    .rule-block {
+      padding: 24px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .rule-block:nth-child(2n) { border-right: none; }
+    .rule-block:nth-child(3), .rule-block:nth-child(4) { border-bottom: none; }
+    .rule-tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rule-tag::before {
+      content: '►';
+      font-size: 8px;
+    }
+    .rule-text {
+      font-size: 11px;
+      color: var(--mid);
+      line-height: 1.7;
+      letter-spacing: .3px;
+    }
+
+    /* ── COLORS ── */
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1.5px solid var(--border);
+    }
+    .color-block {
+      padding: 40px 28px;
+      border-right: 1.5px solid var(--border);
+      position: relative;
+    }
+    .color-block:last-child { border-right: none; }
+    .color-swatch-rect {
+      width: 100%;
+      height: 80px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 20px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .swatch-hex-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .color-name-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .color-specs { display: flex; flex-direction: column; gap: 5px; }
+    .color-spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: .5px;
+      color: var(--mid);
+      border-bottom: 1px dashed var(--light);
+      padding-bottom: 5px;
+    }
+    .color-spec-row:last-child { border-bottom: none; }
+    .spec-key { color: var(--ink); font-weight: 700; }
+
+    /* color fill previews */
+    .fill-green { background: #00ff00; }
+    .fill-grey  { background: #d9d9d6; }
+    .fill-dark  { background: #212721; }
+    .fill-green .swatch-hex-label { color: rgba(0,0,0,0.4); }
+    .fill-grey  .swatch-hex-label { color: rgba(0,0,0,0.35); }
+    .fill-dark  .swatch-hex-label { color: rgba(255,255,255,0.35); }
+
+    /* ── TYPOGRAPHY ── */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1.5px solid var(--border);
+    }
+    .type-panel {
+      padding: 40px 36px;
+      border-right: 1.5px solid var(--border);
+    }
+    .type-panel:last-child { border-right: none; }
+    .type-header {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .type-header-badge {
+      font-size: 9px;
+      border: 1px dashed var(--mid);
+      padding: 2px 6px;
+      color: var(--mid);
+    }
+    .type-big-sample {
+      font-size: clamp(22px, 3.5vw, 38px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--ink);
+      padding-left: 14px;
+    }
+    .weight-rows { display: flex; flex-direction: column; gap: 0; }
+    .weight-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--light);
+      font-size: 11px;
+    }
+    .weight-row:last-child { border-bottom: none; }
+    .weight-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--mid);
+      width: 28px;
+    }
+    .weight-name { color: var(--ink); }
+    .weight-bar {
+      height: 3px;
+      background: var(--light);
+      border-radius: 0;
+      width: 100%;
+      position: relative;
+    }
+    .weight-bar-fill { height: 100%; background: var(--ink); }
+
+    /* ── VISUALS ── */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 0;
+      align-items: end;
+      border: 1.5px solid var(--border);
+    }
+    .format-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 24px;
+      border-right: 1.5px solid var(--border);
+      gap: 12px;
+    }
+    .format-col:last-child { border-right: none; }
+    .format-box {
+      width: 100%;
+      background: var(--fill);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .format-box::before, .format-box::after {
+      content: '';
+      position: absolute;
+      background: var(--light);
+    }
+    .format-box::before {
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom right, transparent calc(50% - .75px), var(--light) calc(50% - .75px), var(--light) calc(50% + .75px), transparent calc(50% + .75px));
+    }
+    .format-box::after {
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top right, transparent calc(50% - .75px), var(--light) calc(50% - .75px), var(--light) calc(50% + .75px), transparent calc(50% + .75px));
+    }
+    .format-ratio-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--mid);
+      position: relative;
+      z-index: 1;
+    }
+    .format-b9x16 { aspect-ratio: 9/16; max-height: 240px; width: auto; }
+    .format-b1x1  { aspect-ratio: 1/1;  width: 100%; }
+    .format-b4x5  { aspect-ratio: 4/5;  width: 100%; }
+    .format-name {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .format-desc {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--light);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 2px solid var(--border);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .footer-logo {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px;
+    }
+    .footer-url {
+      font-size: 11px;
+      letter-spacing: 2px;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      color: var(--bg);
+      text-decoration: none;
+    }
+    .footer-meta {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── REDLINE ANNOTATIONS (decorative) ── */
+    .redline-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: var(--red);
+      letter-spacing: 1px;
+      border-left: 2px solid var(--red);
+      padding-left: 6px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    /* ── PAGE CORNERS ── */
+    .corner-mark {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+    }
+    .corner-mark.tl { top: -1px; left: -1px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+    .corner-mark.tr { top: -1px; right: -1px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+    .corner-mark.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+    .corner-mark.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--ink); border-right: 2px solid var(--ink); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section-wrap { padding: 40px 20px; }
+      .hero { grid-template-columns: 1fr; padding: 60px 20px 40px; }
+      .hero-right { display: none; }
+      .about-grid, .type-grid, .colors-grid, .logo-display { grid-template-columns: 1fr; }
+      .logo-rules { grid-template-columns: 1fr; }
+      .formats-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand handel">SKYTRAK<sup>™</sup></div>
+  <ul class="nav-links">
+    <li><a href="#about">01 · About</a></li>
+    <li><a href="#logo">02 · Logo</a></li>
+    <li><a href="#colors">03 · Colors</a></li>
+    <li><a href="#type">04 · Type</a></li>
+    <li><a href="#visuals">05 · Visuals</a></li>
+  </ul>
+  <div class="nav-badge">WIREFRAME · v1.0</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero section-wrap">
+  <div class="corner-mark tl"></div>
+  <div class="corner-mark tr"></div>
+  <div class="hero-left">
+    <div class="hero-label">Brand Identity Guide · 2024</div>
+    <div class="hero-wordmark handel">SKYTRAK<sup>™</sup></div>
+    <div class="hero-tagline"><strong>Better Golf.</strong> &nbsp;Anytime. Anywhere.</div>
+    <div class="redline-note">↑ Hero wordmark — min-width: 40mm</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-meta-row"><span>DOCUMENT</span><span>BRAND GUIDE</span></div>
+    <div class="hero-meta-row"><span>VERSION</span><span>01.03.24</span></div>
+    <div class="hero-meta-row"><span>STATUS</span><span>APPROVED</span></div>
+    <div class="hero-meta-row"><span>SECTIONS</span><span>05</span></div>
+    <div class="hero-meta-row"><span>TYPEFACE</span><span>ROBOTO</span></div>
+    <div class="hero-meta-row"><span>COLORS</span><span>3 PRIMARY</span></div>
+    <div class="hero-meta-row"><span>WEBSITE</span><span>skytrakgolf.com</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <div class="section-title">What We Are All About</div>
+    <div class="section-note">BRAND PILLARS · 3 COLUMNS</div>
+  </div>
+  <div class="about-grid">
+    <div class="about-col">
+      <div class="col-heading">Better Golf</div>
+      <ul class="wf-list">
+        <li>Better experience</li>
+        <li>Better benefits</li>
+        <li>Better courses</li>
+        <li>Better practice</li>
+        <li>Better offerings</li>
+        <li>Better products</li>
+      </ul>
+    </div>
+    <div class="about-col">
+      <div class="col-heading">Anytime</div>
+      <ul class="wf-list">
+        <li>At night</li>
+        <li>Early morning</li>
+        <li>When it's hot out</li>
+        <li>When it's cold out</li>
+        <li>Rain or Shine</li>
+        <li>24/7</li>
+      </ul>
+    </div>
+    <div class="about-col">
+      <div class="col-heading">Anywhere</div>
+      <ul class="wf-list">
+        <li>At home</li>
+        <li>In Center</li>
+        <li>On the Road</li>
+        <li>At the range</li>
+        <li>All over the world</li>
+        <li>250+ Locations</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO -->
+<div class="section-wrap" id="logo">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <div class="section-title">Our Mark</div>
+    <div class="section-note">LOGO SPECS · 2 VARIANTS</div>
+  </div>
+
+  <div class="logo-display">
+    <div class="logo-panel">
+      <div class="logo-specimen handel">SKYTRAK<sup style="font-size:.3em; vertical-align:super;">™</sup></div>
+      <div class="logo-panel-label">On Light Background</div>
+    </div>
+    <div class="logo-panel inverted">
+      <div class="logo-specimen handel">SKYTRAK<sup style="font-size:.3em; vertical-align:super;">™</sup></div>
+      <div class="logo-panel-label">On Dark Background</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; align-items: start;">
+    <div class="clearspace-demo">
+      <div class="cs-inner">
+        <span class="cs-x top">x</span>
+        <span class="cs-x bottom">x</span>
+        <span class="cs-x left">x</span>
+        <span class="cs-x right">x</span>
+        <div class="cs-label handel">SKYTRAK™</div>
+      </div>
+      <div class="cs-note">Minimum clear space = "x" on all sides<br>Min. reproduction width: 40mm</div>
+    </div>
+    <div class="logo-rules">
+      <div class="rule-block">
+        <div class="rule-tag">Clear Space</div>
+        <div class="rule-text">Maintain space equal to "x" on all sides of the logo at all times.</div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-tag">Min Size</div>
+        <div class="rule-text">Never reproduce the logo smaller than 40mm in width.</div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-tag">No Alterations</div>
+        <div class="rule-text">Never manipulate or alter the logo in any way. Use approved files only.</div>
+      </div>
+      <div class="rule-block">
+        <div class="rule-tag">No Distractions</div>
+        <div class="rule-text">Keep the logo clear of competing visual elements in close proximity.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLORS -->
+<div class="section-wrap" id="colors">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <div class="section-title">Colors We Use</div>
+    <div class="section-note">3 PRIMARY COLORS</div>
+  </div>
+  <div class="colors-grid">
+    <div class="color-block">
+      <div class="color-swatch-rect fill-green">
+        <span class="swatch-hex-label">#00FF00</span>
+      </div>
+      <div class="color-name-label">SkyTrak Green</div>
+      <div class="color-specs">
+        <div class="color-spec-row"><span class="spec-key">HEX</span><span>#00ff00</span></div>
+        <div class="color-spec-row"><span class="spec-key">RGB</span><span>0 · 255 · 0</span></div>
+        <div class="color-spec-row"><span class="spec-key">CMYK</span><span>100·0·100·0</span></div>
+        <div class="color-spec-row"><span class="spec-key">PMS</span><span>375C</span></div>
+      </div>
+    </div>
+    <div class="color-block">
+      <div class="color-swatch-rect fill-grey">
+        <span class="swatch-hex-label">#D9D9D6</span>
+      </div>
+      <div class="color-name-label">Cool Grey</div>
+      <div class="color-specs">
+        <div class="color-spec-row"><span class="spec-key">HEX</span><span>#d9d9d6</span></div>
+        <div class="color-spec-row"><span class="spec-key">RGB</span><span>217·217·214</span></div>
+        <div class="color-spec-row"><span class="spec-key">CMYK</span><span>14·10·13·0</span></div>
+        <div class="color-spec-row"><span class="spec-key">PMS</span><span>Cool Grey 1</span></div>
+      </div>
+    </div>
+    <div class="color-block">
+      <div class="color-swatch-rect fill-dark">
+        <span class="swatch-hex-label">#212721</span>
+      </div>
+      <div class="color-name-label">SkyTrak Black</div>
+      <div class="color-specs">
+        <div class="color-spec-row"><span class="spec-key">HEX</span><span>#212721</span></div>
+        <div class="color-spec-row"><span class="spec-key">RGB</span><span>33·39·33</span></div>
+        <div class="color-spec-row"><span class="spec-key">CMYK</span><span>73·61·70·71</span></div>
+        <div class="color-spec-row"><span class="spec-key">PMS</span><span>Black 3C</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="section-wrap" id="type">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <div class="section-title">Typography</div>
+    <div class="section-note">2 TYPEFACES</div>
+  </div>
+  <div class="type-grid">
+    <div class="type-panel">
+      <div class="type-header">
+        <span>Helvetica Neue</span>
+        <span class="type-header-badge">PRIMARY</span>
+      </div>
+      <div class="type-big-sample" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">Never any<br>Weather Delays...</div>
+      <div class="weight-rows">
+        <div class="weight-row">
+          <span class="weight-num">300</span>
+          <span class="weight-name" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:300;">Helvetica Neue Light</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:30%"></div></div>
+        </div>
+        <div class="weight-row">
+          <span class="weight-num">500</span>
+          <span class="weight-name" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:500;">Helvetica Neue Medium</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:55%"></div></div>
+        </div>
+        <div class="weight-row">
+          <span class="weight-num">800</span>
+          <span class="weight-name" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:800;">Helvetica Neue Heavy</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="weight-row">
+          <span class="weight-num">900i</span>
+          <span class="weight-name" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:900; font-style:italic;">Black Italic</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="type-panel">
+      <div class="type-header">
+        <span>Roboto</span>
+        <span class="type-header-badge">SECONDARY · FREE</span>
+      </div>
+      <div class="type-big-sample" style="font-family: 'Roboto', sans-serif;">You only need<br>one ball!</div>
+      <div class="weight-rows">
+        <div class="weight-row">
+          <span class="weight-num">300</span>
+          <span class="weight-name" style="font-family:'Roboto',sans-serif; font-weight:300;">Roboto Light</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:30%"></div></div>
+        </div>
+        <div class="weight-row">
+          <span class="weight-num">500</span>
+          <span class="weight-name" style="font-family:'Roboto',sans-serif; font-weight:500;">Roboto Medium</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:55%"></div></div>
+        </div>
+        <div class="weight-row">
+          <span class="weight-num">700</span>
+          <span class="weight-name" style="font-family:'Roboto',sans-serif; font-weight:700;">Roboto Bold</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="weight-row">
+          <span class="weight-num">900i</span>
+          <span class="weight-name" style="font-family:'Roboto',sans-serif; font-weight:900; font-style:italic;">Roboto Black Italic</span>
+          <div class="weight-bar"><div class="weight-bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="redline-note">↓ Download: fonts.google.com/specimen/Roboto</div>
+    </div>
+  </div>
+</div>
+
+<!-- VISUALS -->
+<div class="section-wrap" id="visuals">
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <div class="section-title">Visuals</div>
+    <div class="section-note">SOCIAL AD FORMATS · 3 SIZES</div>
+  </div>
+  <div class="formats-grid">
+    <div class="format-col">
+      <div class="format-box format-b9x16">
+        <span class="format-ratio-label">9×16</span>
+      </div>
+      <div class="format-name">9 × 16</div>
+      <div class="format-desc">Stories / Reels</div>
+    </div>
+    <div class="format-col">
+      <div class="format-box format-b1x1">
+        <span class="format-ratio-label">1×1</span>
+      </div>
+      <div class="format-name">1 × 1</div>
+      <div class="format-desc">Square Post</div>
+    </div>
+    <div class="format-col">
+      <div class="format-box format-b4x5">
+        <span class="format-ratio-label">4×5</span>
+      </div>
+      <div class="format-name">4 × 5</div>
+      <div class="format-desc">Portrait Post</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo handel">SKYTRAK™</div>
+  <a class="footer-url" href="https://www.skytrakgolf.com" target="_blank">www.skytrakgolf.com</a>
+  <div class="footer-meta">BRAND GUIDE 2024 · WIREFRAME</div>
+</footer>
+
+</div><!-- .page -->
+</body>
+</html>
